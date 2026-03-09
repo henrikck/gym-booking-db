@@ -1,0 +1,65 @@
+import sqlite3
+
+def setup_database():
+    con = sqlite3.connect("trening.db")
+    cursor = con.cursor()
+
+    cursor.execute("PRAGMA foreign_keys = ON")
+
+    with open("create_tables.sql") as f:
+        con.executescript(f.read())
+
+    with open("insert_data.sql") as f:
+        con.executescript(f.read())
+
+    con.commit()
+    return con
+
+def vis_sentre(con):
+    cursor = con.cursor()
+
+    for row in cursor.execute("SELECT * FROM Senter"):
+        print(row)
+
+
+def vis_gruppetimer(con):
+
+    query = """
+    SELECT Gruppetime.navn, Gruppetime.aktivitet,
+           Instruktor.fornavn, Instruktor.etternavn
+    FROM Gruppetime
+    JOIN Instruktor
+    ON Gruppetime.instruktorID = Instruktor.instruktorID
+    """
+
+    cursor = con.cursor()
+
+    for row in cursor.execute(query):
+        print(row)
+
+def main():
+
+    con = setup_database()
+
+    while True:
+
+        print("\n--- Treningssystem ---")
+        print("1 Se sentre")
+        print("2 Se gruppetimer")
+        print("3 Book gruppetime")
+        print("4 Avslutt")
+
+        valg = input("Velg: ")
+
+        if valg == "1":
+            vis_sentre(con)
+
+        elif valg == "2":
+            vis_gruppetimer(con)
+
+        elif valg == "3":
+            break
+
+    con.close()
+
+main()
