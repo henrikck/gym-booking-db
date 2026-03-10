@@ -1,7 +1,7 @@
 import sqlite3
 
-def setup_database():
-    con = sqlite3.connect("trening.db")
+def setup_database(con):
+    
     cursor = con.cursor()
 
     cursor.execute("PRAGMA foreign_keys = ON")
@@ -39,7 +39,8 @@ def vis_gruppetimer(con):
 
 def main():
 
-    con = setup_database()
+    con = sqlite3.connect("trening.db")
+    # setup_database(con)
 
     while True:
 
