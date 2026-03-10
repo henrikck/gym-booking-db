@@ -1,17 +1,28 @@
 import sqlite3
 
 def setup_database(con):
-    
     cursor = con.cursor()
-
     cursor.execute("PRAGMA foreign_keys = ON")
-
+    
+    # Slett alle tabeller
+    cursor.execute("DROP TABLE IF EXISTS Bookinger")
+    cursor.execute("DROP TABLE IF EXISTS Gruppetime")
+    cursor.execute("DROP TABLE IF EXISTS Instruktor")
+    cursor.execute("DROP TABLE IF EXISTS Reservasjoner")
+    cursor.execute("DROP TABLE IF EXISTS Sykkel")
+    cursor.execute("DROP TABLE IF EXISTS Sal")
+    cursor.execute("DROP TABLE IF EXISTS Senter")
+    cursor.execute("DROP TABLE IF EXISTS Bruker")
+    # ... drop resten av tabellene
+    
+    # Lag tabellene på nytt
     with open("create_tables.sql") as f:
-        con.executescript(f.read())
-
+        cursor.executescript(f.read())
+    
+    # Fyll med data
     with open("insert_data.sql") as f:
-        con.executescript(f.read())
-
+        cursor.executescript(f.read())
+    
     con.commit()
     return con
 
@@ -123,8 +134,7 @@ def vis_okter_uke(start_dato, uke, con):
         
 def main():
 
-    con = sqlite3.connect("trening.db")
-    # con = setup_database(con)
+    con = setup_database(con)
 
     while True:
 
