@@ -38,7 +38,23 @@ def vis_gruppetimer(con):
         print(row)
 
 def book_gruppetime(con):
-    cursor.execute("SELECT ")
+    
+    
+    query = """
+        SELECT gruppetimeID
+        FROM gruppetime JOIN reservarsjoner ON gruppetime.gruppetimeID = reservarsjoner.gruppetimeID
+        JOIN sal ON reservasjoner.salID = sal.salID
+        JOIN senter ON sal.senterID = senter.senterID
+        WHERE senter.navn = ? AND gruppetime.navn = ?
+    """
+
+    con.execute(query, (senter_navn, gruppetime_navn))
+    
+    action = """
+        INSERT INTO Booking (brukerID, gruppetimeID)
+        VALUES (?, ?)
+    """
+
     pass
 
 def main():
