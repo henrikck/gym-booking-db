@@ -1,6 +1,7 @@
 import sqlite3
 
-def setup_database(con):
+def setup_database():
+    con = sqlite3.connect("trening.db")
     cursor = con.cursor()
     cursor.execute("PRAGMA foreign_keys = ON")
     
@@ -134,7 +135,7 @@ def vis_okter_uke(start_dato, uke, con):
         
 def main():
 
-    con = setup_database(con)
+    con = setup_database()
 
     while True:
 
