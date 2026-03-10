@@ -3,7 +3,8 @@ import sqlite3
 def setup_database():
     con = sqlite3.connect("trening.db")
     cursor = con.cursor()
-    cursor.execute("PRAGMA foreign_keys = ON")
+    
+    cursor.execute("PRAGMA foreign_keys = OFF")  # Slå av temporarily
     
     # Slett alle tabeller
     cursor.execute("DROP TABLE IF EXISTS Bookinger")
@@ -15,6 +16,8 @@ def setup_database():
     cursor.execute("DROP TABLE IF EXISTS Senter")
     cursor.execute("DROP TABLE IF EXISTS Bruker")
     # ... drop resten av tabellene
+
+    cursor.execute("PRAGMA foreign_keys = ON")
     
     # Lag tabellene på nytt
     with open("create_tables.sql") as f:
