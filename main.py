@@ -37,6 +37,7 @@ def vis_gruppetimer(con):
     for row in cursor.execute(query):
         print(row)
 
+
 def book_gruppetime(con, brukerID, senter_navn, gruppetime_navn):
 
     query = """
@@ -47,8 +48,10 @@ def book_gruppetime(con, brukerID, senter_navn, gruppetime_navn):
         WHERE senter.navn = ? AND gruppetime.navn = ?
     """
 
-    gruppetimeID = con.execute(query, (senter_navn, gruppetime_navn)).fetchone()[0]
-    
+    result = con.execute(query, (senter_navn, gruppetime_navn))
+    if not result.fetchone()[0] : print("Trening finnes ikke"); return
+    gruppetimeID = result.fetchone()[0]
+
     action = """
         INSERT INTO Booking (brukerID, gruppetimeID)
         VALUES (?, ?)
@@ -57,7 +60,6 @@ def book_gruppetime(con, brukerID, senter_navn, gruppetime_navn):
     con.execute(action, (brukerID, gruppetimeID))
     con.commit()
 
-    pass
 
 def main():
 
@@ -81,7 +83,10 @@ def main():
             vis_gruppetimer(con)
 
         elif valg == "3":
-            break
+            brukerID = input("Bruker ID: ")
+            senter_navn = input("Senter: ")
+            gruppetime_navn = input("Gruppetime: ")
+            book_gruppetime(con, brukerID, senter_navn, gruppetime_navn)
 
     con.close()
 
