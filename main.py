@@ -1,11 +1,12 @@
 import sqlite3
+import konrad
 
 def setup_database():
     con = sqlite3.connect("trening.db")
     cursor = con.cursor()
     
     cursor.execute("PRAGMA foreign_keys = OFF")  # Slå av temporarily
-    
+
     # Slett alle tabeller
     cursor.execute("DROP TABLE IF EXISTS Bookinger")
     cursor.execute("DROP TABLE IF EXISTS Gruppetime")
@@ -52,34 +53,7 @@ def vis_gruppetimer(con):
     for row in cursor.execute(query):
         print(row)
 
-# USECASE 2
-def book_gruppetime(con, brukerID, gruppetimeID):
 
-    query = """
-        SELECT Gruppetime.gruppetimeID, Sal.plasser, COUNT(Bookinger.brukerID)
-        FROM Gruppetime
-        JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID
-        JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
-        JOIN Sal ON Reservasjoner.salID = Sal.salID
-        WHERE Gruppetime.gruppetimeID = ?
-        GROUP BY Gruppetime.gruppetimeID
-    """
-
-    result = con.execute(query, (gruppetimeID,)).fetchone()
-    if not result: print("Trening finnes ikke"); return
-    gruppetimeID = result[0]
-
-    action = """
-        INSERT INTO Bookinger (brukerID, gruppetimeID)
-        VALUES (?, ?)
-    """
-
-    if result[1] <= result[2]:
-        print("Det er ikke ledige plasser på gruppetimen.")
-        return
-    else:
-        con.execute(action, (brukerID, gruppetimeID))
-    con.commit()
 
 
 def sjekk_in(con, brukerID, gruppetimeID):
@@ -140,6 +114,9 @@ def main():
 
     con = setup_database()
 
+    # USECASES
+    konrad.book_gruppetime(con, "1", "7")
+
     while True:
 
         print("\n--- Treningssystem ---")
@@ -157,9 +134,10 @@ def main():
             vis_gruppetimer(con)
 
         elif valg == "3":
+            konrad.vis_reservasjoner(con)
+            gruppetimeID = input("Velg gruppetime-nummer: ")
             brukerID = input("Bruker ID: ")
-            gruppetimeID = input("Gruppetime ID: ")
-            book_gruppetime(con, brukerID, gruppetimeID)
+            konrad.book_gruppetime(con, brukerID, gruppetimeID)
         
         elif valg == "4":
             print("Avslutter...")

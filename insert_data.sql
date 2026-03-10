@@ -107,6 +107,7 @@ VALUES
 
 INSERT INTO Bruker (navn, fodselsdato, epost, telefonnummer, medlemskap)
 VALUES 
+    ('John Nordmann Ynge', '2001-01-11', 'johnny@stud.ntnu.no', '93442949', 1),
     ('Roger Olsen', '2002-05-12', 'RogerOlsen@gmail.com', '92473388', 1),
     ('Anna Larsen', '1995-03-22', 'anna.larsen@gmail.com', '91234567', 1),
     ('Bjørn Sørensen', '1988-11-08', 'bjorn.sorensen@gmail.com', '98765432', 0),
