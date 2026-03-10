@@ -1,2 +1,0 @@
-# Databaser-prosjekt
-Prosjekt databser
