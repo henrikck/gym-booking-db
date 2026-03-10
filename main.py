@@ -25,7 +25,7 @@ def vis_sentre(con):
 def vis_gruppetimer(con):
 
     query = """
-    SELECT Gruppetime.navn, Gruppetime.aktivitet,
+    SELECT Gruppetime.gruppetimeID, Gruppetime.navn, Gruppetime.aktivitet,
            Instruktor.fornavn, Instruktor.etternavn
     FROM Gruppetime
     JOIN Instruktor
@@ -37,27 +37,33 @@ def vis_gruppetimer(con):
     for row in cursor.execute(query):
         print(row)
 
-
-def book_gruppetime(con, brukerID, senter_navn, gruppetime_navn):
+# USECASE 2
+def book_gruppetime(con, brukerID, gruppetimeID):
 
     query = """
-        SELECT gruppetimeID
-        FROM gruppetime JOIN reservarsjoner ON gruppetime.gruppetimeID = reservarsjoner.gruppetimeID
-        JOIN sal ON reservasjoner.salID = sal.salID
-        JOIN senter ON sal.senterID = senter.senterID
-        WHERE senter.navn = ? AND gruppetime.navn = ?
+        SELECT Gruppetime.gruppetimeID, Sal.plasser, COUNT(Bookinger.brukerID)
+        FROM Gruppetime
+        JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID
+        JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
+        JOIN Sal ON Reservasjoner.salID = Sal.salID
+        WHERE Gruppetime.gruppetimeID = ?
+        GROUP BY Gruppetime.gruppetimeID
     """
 
-    result = con.execute(query, (senter_navn, gruppetime_navn))
-    if not result.fetchone()[0] : print("Trening finnes ikke"); return
-    gruppetimeID = result.fetchone()[0]
+    result = con.execute(query, (gruppetimeID,)).fetchone()
+    if not result: print("Trening finnes ikke"); return
+    gruppetimeID = result[0]
 
     action = """
-        INSERT INTO Booking (brukerID, gruppetimeID)
+        INSERT INTO Bookinger (brukerID, gruppetimeID)
         VALUES (?, ?)
     """
 
-    con.execute(action, (brukerID, gruppetimeID))
+    if result[1] <= result[2]:
+        print("Det er ikke ledige plasser på gruppetimen.")
+        return
+    else:
+        con.execute(action, (brukerID, gruppetimeID))
     con.commit()
 
 
@@ -113,9 +119,12 @@ def main():
 
         elif valg == "3":
             brukerID = input("Bruker ID: ")
-            senter_navn = input("Senter: ")
-            gruppetime_navn = input("Gruppetime: ")
-            book_gruppetime(con, brukerID, senter_navn, gruppetime_navn)
+            gruppetimeID = input("Gruppetime ID: ")
+            book_gruppetime(con, brukerID, gruppetimeID)
+        
+        elif valg == "4":
+            print("Avslutter...")
+            break
 
     con.close()
 
