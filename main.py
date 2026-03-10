@@ -37,6 +37,10 @@ def vis_gruppetimer(con):
     for row in cursor.execute(query):
         print(row)
 
+def book_gruppetime(con):
+    cursor.execute("SELECT ")
+    pass
+
 def main():
 
     con = sqlite3.connect("trening.db")
