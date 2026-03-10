@@ -61,6 +61,35 @@ def book_gruppetime(con, brukerID, senter_navn, gruppetime_navn):
     con.commit()
 
 
+def sjekk_in(con, brukerID, gruppetimeID):
+    query = """
+        SELECT *
+        FROM Booking
+        WHERE brukerID = ? AND gruppetimeID = ?
+    """
+
+    action = """
+        UPDATE Booking
+        SET status = 'Insjekket'
+        WHERE brukerID = ? AND gruppetimeID = ?
+    """
+
+    booking = con.execute(query, (brukerID, gruppetimeID)).fetchone()
+
+    status = booking[0]
+
+    if booking is None:
+        print("Ingen booking funnet.")
+        return
+    
+    if status == 'Registrert':
+        con.execute(action, (brukerID, gruppetimeID))
+        return f'{brukerID} er nå sjekket inn for gruppetime {gruppetimeID}'
+    elif status == 'Insjekket':
+        return f'{brukerID} er allerede sjekket inn for gruppetime {gruppetimeID}'
+    else:
+        return f'Booking for {brukerID} og gruppetime {gruppetimeID} har status {status}'
+
 def main():
 
     con = sqlite3.connect("trening.db")
