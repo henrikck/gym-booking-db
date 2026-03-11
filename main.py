@@ -92,21 +92,35 @@ def sjekk_in(con, brukerID, gruppetimeID):
 def vis_okter_uke(start_dato, uke, con):
 
     query = """
-    SELECT Gruppetime.navn, Reservasjoner.dato, Reservasjoner.start_tid
+    SELECT 
+        Gruppetime.navn,
+        Reservasjoner.dato,
+        Reservasjoner.start_tid
     FROM Reservasjoner
     JOIN Gruppetime 
         ON Reservasjoner.gruppetimeID = Gruppetime.gruppetimeID
-    WHERE strftime('%W', Reservasjoner.dato) = ?
-      AND strftime('%Y', Reservasjoner.dato) = ?
-    ORDER BY Reservasjoner.start_tid
+    WHERE Reservasjoner.dato BETWEEN ? AND date(?, '+6 days')
+    ORDER BY Reservasjoner.dato, Reservasjoner.start_tid
     """
 
     cursor = con.cursor()
+    resultater = cursor.execute(query, (start_dato, start_dato)).fetchall()
 
-    year = start_dato.split("-")[0]
+    if not resultater:
+        print(f"\nIngen treninger registrert i uke {uke}.")
+        return
 
-    for row in cursor.execute(query, (uke, year)):
-        print(row)
+    print(f"\n{'='*45}")
+    print(f"  Ukeplan - Uke {uke} ({start_dato} til sluttdato)")
+    print(f"{'='*45}")
+    print(f"{'Navn':<25} {'Dato':<12} {'Tid'}")
+    print(f"{'-'*45}")
+
+    for navn, dato, tid in resultater:
+        print(f"{navn:<25} {dato:<12} {tid}")
+
+    print(f"{'='*45}")
+    print(f"Totalt {len(resultater)} trening(er) denne uken.\n")
 
 
         
@@ -124,7 +138,8 @@ def main():
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
         print("4 Vis flest gruppetimer i måned")
-        print("5 Avslutt")
+        print("5  Vis økter i uke")
+        print("6 Avslutt")
 
         valg = input("Velg: ")
 
@@ -145,6 +160,11 @@ def main():
             konrad.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
+            start_dato = input("Startdato for uken (YYYY-MM-DD): ")
+            uke = input("Ukenummer (01-53): ")
+            vis_okter_uke(start_dato, uke, con)
+        
+        elif valg == "6":
             print("Avslutter...")
             break
 
