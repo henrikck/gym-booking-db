@@ -229,3 +229,10 @@ VALUES
     (3, 3, 'Registrert'),
     (3, 4, 'Registrert'),
     (3, 5, 'Registrert');
+
+
+INSERT INTO Prikk (brukerID, dato, tid)
+VALUES 
+    ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-5 days'), '10:00:00'),
+    ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-10 days'), '12:00:00'),
+    ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-15 days'), '14:00:00');
