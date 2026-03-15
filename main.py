@@ -1,5 +1,6 @@
 import sqlite3
 import konrad
+import besokshistorie
 
 def setup_database():
     con = sqlite3.connect("trening.db")
@@ -123,7 +124,8 @@ def main():
         print("1 Se sentre")
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
-        print("4 Avslutt")
+        print("4 Vis besøkshistorie")
+        print("5 Avslutt")
 
         valg = input("Velg: ")
 
@@ -140,6 +142,11 @@ def main():
             konrad.book_gruppetime(con, brukerID, gruppetimeID)
         
         elif valg == "4":
+            brukerID = input("Bruker ID: ")
+            print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
+            break
+
+        elif valg == "5":
             print("Avslutter...")
             break
 
