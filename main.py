@@ -124,8 +124,9 @@ def main():
         print("1 Se sentre")
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
-        print("4 Vis besøkshistorie")
-        print("5 Avslutt")
+        print("4 Vis flest gruppetimer i måned")
+        print("5 Vis besøkshistorie")
+        print("6 Avslutt")
 
         valg = input("Velg: ")
 
@@ -140,13 +141,17 @@ def main():
             gruppetimeID = input("Velg gruppetime-nummer: ")
             brukerID = input("Bruker ID: ")
             konrad.book_gruppetime(con, brukerID, gruppetimeID)
-        
+
         elif valg == "4":
+            month = input("Skriv inn måned (MM): ")
+            konrad.vis_flest_gruppetimer(con, month)
+        
+        elif valg == "5":
             brukerID = input("Bruker ID: ")
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
             break
-
-        elif valg == "5":
+            
+        elif valg == "6":
             print("Avslutter...")
             break
 

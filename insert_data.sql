@@ -208,15 +208,24 @@ VALUES
     ('2026-03-18', '18:30', '19:15', 1, NULL, 12),
     ('2026-03-18', '19:30', '20:25', 1, NULL, 13);
 
-INSERT INTO Bookinger (brukerID, gruppetimeID)
+INSERT INTO Bookinger (brukerID, gruppetimeID, status)
 VALUES 
-    (1, 2),
-    (2, 2),
-    (3, 2),
-    (4, 2),
-    (5, 2),
-    (6, 2),
-    (7, 2),
-    (8, 2),
-    (9, 2),
-    (10, 2);
+    (1, 2, 'Registrert'),
+    (2, 2, 'Registrert'),
+    (3, 2, 'Registrert'),
+    (4, 2, 'Registrert'),
+    (5, 2, 'Registrert'),
+    (6, 2, 'Registrert'),
+    (7, 2, 'Registrert'),
+    (8, 2, 'Registrert'),
+    (9, 2, 'Registrert'),
+    (10, 2, 'Registrert'),
+    (1, 3, 'Registrert'),
+    (1, 4, 'Registrert'),
+    (1, 5, 'Registrert'),
+    (2, 3, 'Registrert'),
+    (2, 4, 'Registrert'),
+    (2, 5, 'Registrert'),
+    (3, 3, 'Registrert'),
+    (3, 4, 'Registrert'),
+    (3, 5, 'Registrert');
