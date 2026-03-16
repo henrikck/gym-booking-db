@@ -1,6 +1,7 @@
 import sqlite3
 import booking_service
-import konrad
+import book_gruppetime
+
 
 import besokshistorie
 
@@ -106,7 +107,7 @@ def main():
     con = setup_database()
 
     # USECASES
-    konrad.book_gruppetime(con, "1", "7")
+    book_gruppetime.book_gruppetime(con, "1", "7")
 
     while True:
 
@@ -130,7 +131,7 @@ def main():
             vis_gruppetimer(con)
 
         elif valg == "3":
-            konrad.vis_reservasjoner(con)
+            book_gruppetime.vis_reservasjoner(con)
             epost = input("E-post: ")
             aktivitet = input("Type aktivitet: ")
             senter = input("Senter: ")
@@ -140,7 +141,7 @@ def main():
 
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
-            konrad.vis_flest_gruppetimer(con, month)
+            book_gruppetime.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
 

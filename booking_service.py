@@ -1,4 +1,4 @@
-import konrad
+import book_gruppetime
 import translator
 
 def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid):
@@ -26,7 +26,7 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
         return f'Ingen gruppetime funnet for {senter} den {dato} kl. {start_tid}.'
     
     if len(result) == 1:
-        return konrad.book_gruppetime(con, brukerID, result[0][0])
+        return book_gruppetime.book_gruppetime(con, brukerID, result[0][0])
 
     print("Flere gruppetimer funnet for denne tiden. Vennligst velg en av følgende:")
 
@@ -45,4 +45,4 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
     
     valgt_gruppetimeID = result[valg - 1][0]
 
-    return konrad.book_gruppetime(con, brukerID, valgt_gruppetimeID)
+    return book_gruppetime.book_gruppetime(con, brukerID, valgt_gruppetimeID)
