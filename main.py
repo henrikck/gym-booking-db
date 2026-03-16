@@ -1,5 +1,5 @@
 import sqlite3
-import konrad
+import book_gruppetime
 
 import besokshistorie
 
@@ -99,7 +99,7 @@ def main():
     con = setup_database()
 
     # USECASES
-    konrad.book_gruppetime(con, "1", "7")
+    book_gruppetime.book_gruppetime(con, "1", "7")
 
     while True:
 
@@ -108,13 +108,10 @@ def main():
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
         print("4 Vis flest gruppetimer i måned")
-
         print("5 Vis besøkshistorie")
-        print("6 Avslutt")
-
-        print("5  Vis økter i uke")
-        print("6 Svarteliste bruker")
-        print("7 Avslutt")
+        print("6  Vis økter i uke")
+        print("7 Svarteliste bruker")
+        print("8 Avslutt")
 
 
         valg = input("Velg: ")
@@ -126,20 +123,20 @@ def main():
             vis_gruppetimer(con)
 
         elif valg == "3":
-            konrad.vis_reservasjoner(con)
+            book_gruppetime.vis_reservasjoner(con)
             gruppetimeID = input("Velg gruppetime-nummer: ")
             brukerID = input("Bruker ID: ")
-            konrad.book_gruppetime(con, brukerID, gruppetimeID)
+            book_gruppetime.book_gruppetime(con, brukerID, gruppetimeID)
 
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
-            konrad.vis_flest_gruppetimer(con, month)
+            book_gruppetime.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
 
             brukerID = input("Bruker ID: ")
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
-            break
+
             
         elif valg == "6":
 
@@ -147,11 +144,11 @@ def main():
             uke = input("Ukenummer (01-53): ")
             vis_okter_uke(start_dato, uke, con)
 
-        elif valg == "6":
+        elif valg == "7":
             epost = input("E-post til bruker som skal svartelistes: ")
             svarteliste_bruker(epost, con)
         
-        elif valg == "7":
+        elif valg == "8":
 
             print("Avslutter...")
             break
