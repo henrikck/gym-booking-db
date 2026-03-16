@@ -1,8 +1,7 @@
 import sqlite3
 import booking_service
 import book_gruppetime
-
-
+import translator
 import besokshistorie
 
 from svarteliste_bruker import svarteliste_bruker
@@ -144,8 +143,8 @@ def main():
             book_gruppetime.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
-
-            brukerID = input("Bruker ID: ")
+            epost = input("E-post: ")
+            brukerID = translator.epost_to_brukerID(con, epost)
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
             
         elif valg == "6":
