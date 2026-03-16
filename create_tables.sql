@@ -153,3 +153,13 @@ CREATE TABLE IF NOT EXISTS Besok (
     FOREIGN KEY (senterID) REFERENCES Senter(senterID),
     CHECK (utsjekksTid > innsjekkingsTid OR utsjekksTid IS NULL)
 );
+
+
+
+CREATE TABLE IF NOT EXISTS Svarteliste (
+    svartelisteID   INTEGER PRIMARY KEY AUTOINCREMENT,
+    brukerID        INTEGER NOT NULL,
+    start_dato      DATE NOT NULL,
+    slutt_dato      DATE NOT NULL,
+    FOREIGN KEY (brukerID) REFERENCES Bruker(brukerID)
+);

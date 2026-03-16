@@ -1,5 +1,7 @@
 import sqlite3
 import konrad
+from svarteliste_bruker import svarteliste_bruker
+from vis_okter_uke import vis_okter_uke
 
 def setup_database():
     con = sqlite3.connect("trening.db")
@@ -16,6 +18,8 @@ def setup_database():
     cursor.execute("DROP TABLE IF EXISTS Sal")
     cursor.execute("DROP TABLE IF EXISTS Senter")
     cursor.execute("DROP TABLE IF EXISTS Bruker")
+    cursor.execute("DROP TABLE IF EXISTS Svarteliste")  
+    cursor.execute("DROP TABLE IF EXISTS Prikk") 
     # ... drop resten av tabellene
 
     cursor.execute("PRAGMA foreign_keys = ON")
@@ -85,30 +89,6 @@ def sjekk_in(con, brukerID, gruppetimeID):
     else:
         return f'Booking for {brukerID} og gruppetime {gruppetimeID} har status {status}'
 
-
-
-    # Brukstilfelle 4
-
-def vis_okter_uke(start_dato, uke, con):
-
-    query = """
-    SELECT Gruppetime.navn, Reservasjoner.dato, Reservasjoner.start_tid
-    FROM Reservasjoner
-    JOIN Gruppetime 
-        ON Reservasjoner.gruppetimeID = Gruppetime.gruppetimeID
-    WHERE strftime('%W', Reservasjoner.dato) = ?
-      AND strftime('%Y', Reservasjoner.dato) = ?
-    ORDER BY Reservasjoner.start_tid
-    """
-
-    cursor = con.cursor()
-
-    year = start_dato.split("-")[0]
-
-    for row in cursor.execute(query, (uke, year)):
-        print(row)
-
-
         
 def main():
 
@@ -124,7 +104,9 @@ def main():
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
         print("4 Vis flest gruppetimer i måned")
-        print("5 Avslutt")
+        print("5  Vis økter i uke")
+        print("6 Svarteliste bruker")
+        print("7 Avslutt")
 
         valg = input("Velg: ")
 
@@ -145,6 +127,15 @@ def main():
             konrad.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
+            start_dato = input("Startdato for uken (YYYY-MM-DD): ")
+            uke = input("Ukenummer (01-53): ")
+            vis_okter_uke(start_dato, uke, con)
+
+        elif valg == "6":
+            epost = input("E-post til bruker som skal svartelistes: ")
+            svarteliste_bruker(epost, con)
+        
+        elif valg == "7":
             print("Avslutter...")
             break
 
