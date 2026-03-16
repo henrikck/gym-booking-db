@@ -1,4 +1,5 @@
 import sqlite3
+import booking_service
 import konrad
 
 import besokshistorie
@@ -24,7 +25,13 @@ def setup_database():
     cursor.execute("DROP TABLE IF EXISTS Bruker")
     cursor.execute("DROP TABLE IF EXISTS Svarteliste")  
     cursor.execute("DROP TABLE IF EXISTS Prikk") 
-    # ... drop resten av tabellene
+    cursor.execute("DROP TABLE IF EXISTS Tredemolle")
+    cursor.execute("DROP TABLE IF EXISTS Idrettslag")
+    cursor.execute("DROP TABLE IF EXISTS Garderobe")
+    cursor.execute("DROP TABLE IF EXISTS TimeSlot")
+    cursor.execute("DROP TABLE IF EXISTS Aapningstid")
+    cursor.execute("DROP TABLE IF EXISTS Bemanningstid")
+    cursor.execute("DROP TABLE IF EXISTS Besok")
 
     cursor.execute("PRAGMA foreign_keys = ON")
     
@@ -67,12 +74,12 @@ def vis_gruppetimer(con):
 def sjekk_in(con, brukerID, gruppetimeID):
     query = """
         SELECT status
-        FROM Booking
+        FROM Bookinger
         WHERE brukerID = ? AND gruppetimeID = ?
     """
 
     action = """
-        UPDATE Booking
+        UPDATE Bookinger
         SET status = 'Insjekket'
         WHERE brukerID = ? AND gruppetimeID = ?
     """
@@ -108,13 +115,10 @@ def main():
         print("2 Se gruppetimer")
         print("3 Book gruppetime")
         print("4 Vis flest gruppetimer i måned")
-
         print("5 Vis besøkshistorie")
-        print("6 Avslutt")
-
-        print("5  Vis økter i uke")
-        print("6 Svarteliste bruker")
-        print("7 Avslutt")
+        print("6 Vis økter i uke")
+        print("7 Svarteliste bruker")
+        print("8 Avslutt")
 
 
         valg = input("Velg: ")
@@ -127,9 +131,11 @@ def main():
 
         elif valg == "3":
             konrad.vis_reservasjoner(con)
-            gruppetimeID = input("Velg gruppetime-nummer: ")
-            brukerID = input("Bruker ID: ")
-            konrad.book_gruppetime(con, brukerID, gruppetimeID)
+            epost = input("E-post: ")
+            senter = input("Senter: ")
+            dato = input("Dato (YYYY-MM-DD): ")
+            start_tid = input("Starttid (HH:MM): ")
+            print(booking_service.book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid))
 
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
@@ -139,7 +145,6 @@ def main():
 
             brukerID = input("Bruker ID: ")
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
-            break
             
         elif valg == "6":
 
@@ -147,11 +152,11 @@ def main():
             uke = input("Ukenummer (01-53): ")
             vis_okter_uke(start_dato, uke, con)
 
-        elif valg == "6":
+        elif valg == "7":
             epost = input("E-post til bruker som skal svartelistes: ")
             svarteliste_bruker(epost, con)
         
-        elif valg == "7":
+        elif valg == "8":
 
             print("Avslutter...")
             break

@@ -4,11 +4,11 @@ def book_gruppetime(con, brukerID, gruppetimeID):
     query = """
         SELECT Gruppetime.gruppetimeID, Sal.plasser, COUNT(Bookinger.brukerID)
         FROM Gruppetime
-        JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID
+        LEFT JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID
         JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
         JOIN Sal ON Reservasjoner.salID = Sal.salID
         WHERE Gruppetime.gruppetimeID = ?
-        GROUP BY Gruppetime.gruppetimeID
+        GROUP BY Gruppetime.gruppetimeID, Sal.plasser
     """
 
     result = con.execute(query, (gruppetimeID,)).fetchone()
@@ -20,12 +20,28 @@ def book_gruppetime(con, brukerID, gruppetimeID):
         VALUES (?, ?)
     """
 
+    sjekk_query = """
+        SELECT 1
+        FROM Bookinger
+        WHERE brukerID = ? AND gruppetimeID = ?
+    """
+
+    finnes = con.execute(sjekk_query, (brukerID, gruppetimeID)).fetchone()
+
+    if finnes:
+        print("Brukeren er allerede meldt på denne gruppetimen.")
+        return
+
     if result[1] <= result[2]:
         print("Det er ikke ledige plasser på gruppetimen.")
         return
     else:
-        con.execute(action, (brukerID, gruppetimeID))
-    con.commit()
+        try:
+            con.execute(action, (brukerID, gruppetimeID))
+            print(f'Bruker {brukerID} har booket gruppetime {gruppetimeID}.')
+            con.commit()
+        except Exception as e:
+            print(f"Kunne ikke booke gruppetime: {e}")
 
 def vis_reservasjoner(con):
     
