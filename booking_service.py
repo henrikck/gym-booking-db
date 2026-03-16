@@ -1,7 +1,7 @@
 import konrad
 import translator
 
-def book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid):
+def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid):
     cursor = con.cursor()
 
     brukerID = translator.epost_to_brukerID(con, epost)
@@ -15,10 +15,10 @@ def book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid):
             JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
             JOIN Sal ON Reservasjoner.salID = Sal.salID
             JOIN Senter ON Sal.senterID = Senter.senterID
-            WHERE Senter.navn = ? AND Reservasjoner.dato = ? AND Reservasjoner.start_tid = ?
+            WHERE Senter.navn = ? AND Reservasjoner.dato = ? AND Reservasjoner.start_tid = ? AND Gruppetime.aktivitet = ?
             """
     
-    cursor.execute(query, (senter, dato, start_tid))
+    cursor.execute(query, (senter, dato, start_tid, aktivitet))
 
     result = cursor.fetchall()
 
@@ -26,7 +26,6 @@ def book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid):
         return f'Ingen gruppetime funnet for {senter} den {dato} kl. {start_tid}.'
     
     if len(result) == 1:
-        print(result[0])
         return konrad.book_gruppetime(con, brukerID, result[0][0])
 
     print("Flere gruppetimer funnet for denne tiden. Vennligst velg en av følgende:")
@@ -46,4 +45,4 @@ def book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid):
     
     valgt_gruppetimeID = result[valg - 1][0]
 
-    return konrad.book_gruppetime(con, str(brukerID), str(valgt_gruppetimeID))
+    return konrad.book_gruppetime(con, brukerID, valgt_gruppetimeID)

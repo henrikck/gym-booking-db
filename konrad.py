@@ -43,6 +43,8 @@ def book_gruppetime(con, brukerID, gruppetimeID):
         except Exception as e:
             print(f"Kunne ikke booke gruppetime: {e}")
 
+    return
+
 def vis_reservasjoner(con):
     
     query = """

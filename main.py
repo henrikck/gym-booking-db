@@ -132,10 +132,11 @@ def main():
         elif valg == "3":
             konrad.vis_reservasjoner(con)
             epost = input("E-post: ")
+            aktivitet = input("Type aktivitet: ")
             senter = input("Senter: ")
             dato = input("Dato (YYYY-MM-DD): ")
             start_tid = input("Starttid (HH:MM): ")
-            print(booking_service.book_gruppetime_fra_detaljer(con, epost, senter, dato, start_tid))
+            print(booking_service.book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid))
 
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
