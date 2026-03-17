@@ -1,8 +1,8 @@
 import sqlite3
-import booking_service
+import functions.booking_service as booking_service
 import book_gruppetime
 import translator
-import besokshistorie
+import functions.besokshistorie as besokshistorie
 
 from svarteliste_bruker import svarteliste_bruker
 from vis_okter_uke import vis_okter_uke

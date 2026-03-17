@@ -1,15 +1,9 @@
 def vis_besokshistorie(con, brukerID, fra_dato):
-    query = """
-        SELECT DISTINCT Gruppetime.navn, Gruppetime.aktivitet, Senter.navn, Reservasjoner.dato, Reservasjoner.start_tid
-        FROM Bookinger 
-        JOIN Gruppetime ON Bookinger.gruppetimeID = Gruppetime.gruppetimeID
-        JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
-        JOIN Sal ON Reservasjoner.salID = Sal.salID
-        JOIN Senter ON Sal.senterID = Senter.senterID
-        WHERE Bookinger.brukerID = ? AND Reservasjoner.dato >= ?
-        """
-    
+    query = ""
 
+    with open("queries/vis_besokshistorie.sql", "r") as f:
+        query = f.read()
+    
     cursor = con.cursor()
 
     treninger = cursor.execute(query, (brukerID, str(fra_dato))).fetchall()

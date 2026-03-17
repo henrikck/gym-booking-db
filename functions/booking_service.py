@@ -9,15 +9,10 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
     if brukerID is None:
         return f'Ingen bruker funnet med epost {epost}.'
 
-    query = """
-            SELECT Gruppetime.gruppetimeID, Gruppetime.navn
-            FROM Gruppetime
-            JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
-            JOIN Sal ON Reservasjoner.salID = Sal.salID
-            JOIN Senter ON Sal.senterID = Senter.senterID
-            WHERE Senter.navn = ? AND Reservasjoner.dato = ? AND Reservasjoner.start_tid = ? AND Gruppetime.aktivitet = ?
-            """
-    
+    query = ""
+    with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r") as f:
+        query = f.read()
+        
     cursor.execute(query, (senter, dato, start_tid, aktivitet))
 
     result = cursor.fetchall()
