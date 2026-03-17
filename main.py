@@ -79,7 +79,6 @@ def main():
 
         # Brukerhistorie 2: tester at en bruker kan booke en gruppetime 
         elif valg == "2":
-            # vis_reservasjoner.vis_reservasjoner(con)
             epost = input("E-post: ")
             aktivitet = input("Type aktivitet: ")
             senter = input("Senter: ")
