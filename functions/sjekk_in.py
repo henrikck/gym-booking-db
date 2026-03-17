@@ -11,7 +11,9 @@ def sjekk_in(con, brukerID, gruppetimeID):
         WHERE brukerID = ? AND gruppetimeID = ?
     """
 
-    booking = con.execute(query, (brukerID, gruppetimeID)).fetchone()
+    cursor = con.cursor()
+
+    booking = cursor.execute(query, (brukerID, gruppetimeID)).fetchone()
 
     if booking is None:
         return "Ingen booking funnet."
@@ -19,7 +21,7 @@ def sjekk_in(con, brukerID, gruppetimeID):
     status = booking[0]
 
     if status == 'Registrert':
-        con.execute(action, (brukerID, gruppetimeID))
+        cursor.execute(action, (brukerID, gruppetimeID))
         con.commit()
         return f'{brukerID} er nå sjekket inn for gruppetime {gruppetimeID}'
     elif status == 'Insjekket':

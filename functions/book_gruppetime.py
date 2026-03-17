@@ -1,12 +1,14 @@
 # Brukerhistorie 2:
 def book_gruppetime(con, brukerID, gruppetimeID):
 
+    cursor = con.cursor() 
+
     query = ""
 
     with open("queries/get_gruppetime_by_id_and_group_by_sal_and_plasser.sql", "r") as f:
         query = f.read()
 
-    result = con.execute(query, (gruppetimeID,)).fetchone()
+    result = cursor.execute(query, (gruppetimeID,)).fetchone()
     if not result: print("Trening finnes ikke"); return
     gruppetimeID = result[0]
 
@@ -21,7 +23,7 @@ def book_gruppetime(con, brukerID, gruppetimeID):
         WHERE brukerID = ? AND gruppetimeID = ?
     """
 
-    finnes = con.execute(sjekk_query, (brukerID, gruppetimeID)).fetchone()
+    finnes = cursor.execute(sjekk_query, (brukerID, gruppetimeID)).fetchone()
 
     if finnes:
         print("Brukeren er allerede meldt på denne gruppetimen.")
@@ -32,7 +34,7 @@ def book_gruppetime(con, brukerID, gruppetimeID):
         return
     else:
         try:
-            con.execute(action, (brukerID, gruppetimeID))
+            cursor.execute(action, (brukerID, gruppetimeID))
             print(f'Bruker {brukerID} har booket gruppetime {gruppetimeID}.')
             con.commit()
         except Exception as e:

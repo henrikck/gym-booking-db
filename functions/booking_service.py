@@ -32,7 +32,6 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
 
     if not valg.isdigit():
         return "Ugyldig input. Vennligst skriv inn et gyldig nummer."
-    
 
     valg = int(valg)
     if valg < 1 or valg > len(result):
