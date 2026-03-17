@@ -6,31 +6,36 @@ def svarteliste_bruker(epost, con):
 
     bruker_id = translator.epost_to_brukerID(con, epost)
 
+    if not bruker_id:
+        return
+
     bruker_id = bruker_id[0]
 
-    allerede_svartelistet = cursor.execute("""
-        SELECT slutt_dato FROM Svarteliste
-        WHERE brukerID = ?
-          AND slutt_dato >= date('now')
-    """, (bruker_id,)).fetchone()
+    query = ""
+
+    with open("queries/sjekk_svarteliste.sql", "r") as f:
+        query = f.read()
+
+    allerede_svartelistet = cursor.execute(query, (bruker_id,)).fetchone()
 
     if allerede_svartelistet:
         print(f"\nBrukeren er allerede svartelistet til: {allerede_svartelistet[0]}")
         return
 
-    antall_prikker = cursor.execute("""
-        SELECT COUNT(*) FROM Prikk
-        WHERE brukerID = ?
-          AND dato >= date('now', '-30 days')
-    """, (bruker_id,)).fetchone()[0]
+    with open("queries/get_antall_prikker.sql", "r") as f:
+        query = f.read()
+
+    antall_prikker = cursor.execute(query, (bruker_id,)).fetchone()[0]
 
     print(f"\nAntall prikker siste 30 dager: {antall_prikker}")
 
-    if antall_prikker >= 3:
-        cursor.execute("""
+    action = """
             INSERT INTO Svarteliste (brukerID, start_dato, slutt_dato)
             VALUES (?, date('now'), date('now', '+30 days'))
-        """, (bruker_id,))
+        """
+    
+    if antall_prikker >= 3:
+        cursor.execute(action, (bruker_id,))
         con.commit()
         print(f"Bruker '{epost}' er nå svartelistet i 30 dager.")
     else:

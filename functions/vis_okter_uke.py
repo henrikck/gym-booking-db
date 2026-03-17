@@ -1,18 +1,12 @@
 def vis_okter_uke(start_dato, uke, con):
 
-    query = """
-    SELECT 
-        Gruppetime.navn,
-        Reservasjoner.dato,
-        Reservasjoner.start_tid
-    FROM Reservasjoner
-    JOIN Gruppetime 
-        ON Reservasjoner.gruppetimeID = Gruppetime.gruppetimeID
-    WHERE Reservasjoner.dato BETWEEN ? AND date(?, '+6 days')
-    ORDER BY Reservasjoner.dato, Reservasjoner.start_tid
-    """
+    query = ""
+
+    with open("queries/vis_okter_uke.sql", "r") as f:
+        query = f.read()
 
     cursor = con.cursor()
+
     resultater = cursor.execute(query, (start_dato, start_dato)).fetchall()
 
     if not resultater:
@@ -30,4 +24,3 @@ def vis_okter_uke(start_dato, uke, con):
 
     print(f"{'='*45}")
     print(f"Totalt {len(resultater)} trening(er) denne uken.\n")
-

@@ -1,12 +1,9 @@
 def vis_gruppetimer(con):
 
-    query = """
-    SELECT Gruppetime.gruppetimeID, Gruppetime.navn, Gruppetime.aktivitet,
-           Instruktor.fornavn, Instruktor.etternavn
-    FROM Gruppetime
-    JOIN Instruktor
-    ON Gruppetime.instruktorID = Instruktor.instruktorID
-    """
+    query = ""
+
+    with open("queries/vis_gruppetimer_med_instruktor.sql", "r") as f:
+        query = f.read()
 
     cursor = con.cursor()
 
