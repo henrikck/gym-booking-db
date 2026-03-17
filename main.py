@@ -96,7 +96,7 @@ def main():
         elif valg == "4":
             start_dato = input("Startdato for uken (YYYY-MM-DD): ")
             uke = input("Ukenummer (01-53): ")
-            vis_okter_uke(start_dato, uke, con)
+            vis_okter_uke.vis_okter_uke(start_dato, uke, con)
 
         # Brukerhistorie 5: Viser besøkshistorie for en gitt bruker
         elif valg == "5":
@@ -107,7 +107,7 @@ def main():
         # Brukerhistorie 6: Svarteliste en bruker
         elif valg == "6":
             epost = input("E-post til bruker som skal svartelistes: ")
-            svarteliste_bruker(epost, con)
+            svarteliste_bruker.svarteliste_bruker(epost, con)
 
         # Brukerhistorie 7: Viser hvem som har booket flest gruppetimer i en gitt måned
         elif valg == "7":
