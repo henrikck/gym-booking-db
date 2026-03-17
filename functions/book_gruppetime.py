@@ -9,16 +9,18 @@ def book_gruppetime(con, brukerID, gruppetimeID):
         query = f.read()
 
     result = cursor.execute(query, (gruppetimeID,)).fetchone()
-    if not result: print("Trening finnes ikke"); return
-    gruppetimeID = result[0]
+    if not result: 
+        print("Trening finnes ikke")
+        return
+    gruppetimeID, plasser, aktive_bookinger = result
 
     action = """
-        INSERT INTO Bookinger (brukerID, gruppetimeID)
-        VALUES (?, ?)
+        INSERT INTO Bookinger (brukerID, gruppetimeID, status)
+        VALUES (?, ?, 'Registrert')
     """
 
     sjekk_query = """
-        SELECT 1
+        SELECT status
         FROM Bookinger
         WHERE brukerID = ? AND gruppetimeID = ?
     """
@@ -26,10 +28,25 @@ def book_gruppetime(con, brukerID, gruppetimeID):
     finnes = cursor.execute(sjekk_query, (brukerID, gruppetimeID)).fetchone()
 
     if finnes:
-        print("Brukeren er allerede meldt på denne gruppetimen.")
-        return
+        status = finnes[0]
+        if status in ('Registrert', 'Innsjekket'):
+            print(f"Bruker {brukerID} har allerede booket gruppetime {gruppetimeID} med status '{status}'.")
+            return
+        elif status == 'Avmeldt':
+            if plasser <= aktive_bookinger:
+                print("Det er ikke ledige plasser på gruppetimen.")
+                return
+            oppdatering = """
+                UPDATE Bookinger
+                SET status = 'Registrert'
+                WHERE brukerID = ? AND gruppetimeID = ?
+                """
+            cursor.execute(oppdatering, (brukerID, gruppetimeID))
+            print(f"Bruker {brukerID} har re-booket gruppetime {gruppetimeID}.")
+            con.commit()
+            return 
 
-    if result[1] <= result[2]:
+    if plasser <= aktive_bookinger:
         print("Det er ikke ledige plasser på gruppetimen.")
         return
     else:

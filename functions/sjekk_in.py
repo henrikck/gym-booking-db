@@ -7,7 +7,7 @@ def sjekk_in(con, brukerID, gruppetimeID):
 
     action = """
         UPDATE Bookinger
-        SET status = 'Insjekket'
+        SET status = 'Innsjekket'
         WHERE brukerID = ? AND gruppetimeID = ?
     """
 
@@ -24,7 +24,7 @@ def sjekk_in(con, brukerID, gruppetimeID):
         cursor.execute(action, (brukerID, gruppetimeID))
         con.commit()
         return f'{brukerID} er nå sjekket inn for gruppetime {gruppetimeID}'
-    elif status == 'Insjekket':
+    elif status == 'Innsjekket':
         return f'{brukerID} er allerede sjekket inn for gruppetime {gruppetimeID}'
     else:
         return f'Booking for {brukerID} og gruppetime {gruppetimeID} har status {status}'
