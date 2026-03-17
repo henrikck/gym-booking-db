@@ -107,7 +107,7 @@ def main():
         # Brukerhistorie 6: Svarteliste en bruker
         elif valg == "6":
             epost = input("E-post til bruker som skal svartelistes: ")
-            svarteliste_bruker(epost, con)
+            svarteliste_bruker.svarteliste_bruker(epost, con)
 
         # Brukerhistorie 7: Viser hvem som har booket flest gruppetimer i en gitt måned
         elif valg == "7":

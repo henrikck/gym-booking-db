@@ -55,11 +55,6 @@ Sørg for at følgende filer ligger i prosjektmappen:
     
 Når programmet kjører, kan du teste de spesifikke brukerhistoriene ved å velge tilsvarende nummer i menyen:
 
-# Prosjekt: Treningssenter-database
-Dette dokumentet beskriver systemets funksjonaliteter basert på definerte brukerhistorier.
-
----
-
 ### 1. Se gruppetimer (Brukerhistorie 1)
 Viser alle gruppetimene som er lagt inn i databasen.
 
@@ -107,7 +102,7 @@ Viser alle tilgjengelige økter for en spesifisert uke.
 * **Valg:** `4`
 * **Input-eksempel:**
     * **Startdato:** `2026-03-16`
-    * **Ukenummer:** `11`
+    * **Ukenummer:** `12`
 * **Output-eksempel:**
     ```text
     Dato       Start   Slutt   Sal
@@ -126,8 +121,8 @@ Henter ut logg over når en spesifikk bruker har vært på senteret.
     * **E-post:** `johnny@stud.ntnu.no`
     * **Fra dato:** `2026-03-01`
 * **Output-eksempel:**
-    * `2026-03-11 08:00 Øya Treningssenter`
-    * `2026-03-12 16:30 Øya Treningssenter`
+    * `Spin 4x4 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30`
+    * `Spin45 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30`
 
 ---
 
@@ -136,9 +131,9 @@ Demonstrerer funksjonalitet for å nekte brukere tilgang ved behov.
 
 * **Valg:** `6`
 * **Input-eksempel:**
-    * **E-post:** `bjorn.sorensen@gmail.com`
+    * **E-post:** `johnny@stud.ntnu.no`
 * **Output:**
-    `Bruker Bjørn Sørensen er nå svartelistet`
+    `E-post til bruker som skal svartelistes: johnny@stud.ntnu.no`
 
 ---
 
@@ -149,10 +144,7 @@ Statistikk som viser hvem som har vært mest aktiv i en valgt måned.
 * **Input-eksempel:**
     * **Måned:** `03`
 * **Output-eksempel:**
-    | Bruker | Antall timer |
-    | :--- | :--- |
-    | Johnny Nordmann Ynge | 5 |
-    | Roger Olsen | 4 |
+    Bruker ID: 1, Navn: John Nordmann Ynge, Antall treninger: 5
 
 ---
 

@@ -7,10 +7,10 @@ def svarteliste_bruker(epost, con):
 
     bruker_id = translator.epost_to_brukerID(con, epost)
 
-    if not bruker_id:
-        return
+    if bruker_id is None:
+        print("Fant ingen bruker med denne e-posten.")
 
-    bruker_id = bruker_id[0]
+    return
 
     query = ""
 
