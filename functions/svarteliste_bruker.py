@@ -1,16 +1,12 @@
+import functions.translator as translator
+
 def svarteliste_bruker(epost, con):
 
     cursor = con.cursor()
 
-    bruker = cursor.execute(
-        "SELECT brukerID FROM Bruker WHERE epost = ?", (epost,)
-    ).fetchone()
+    bruker_id = translator.epost_to_brukerID(con, epost)
 
-    if not bruker:
-        print(f"\nFinner ingen bruker med e-post: {epost}")
-        return
-
-    bruker_id = bruker[0]
+    bruker_id = bruker_id[0]
 
     allerede_svartelistet = cursor.execute("""
         SELECT slutt_dato FROM Svarteliste

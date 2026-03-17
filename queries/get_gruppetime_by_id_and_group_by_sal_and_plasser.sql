@@ -1,0 +1,7 @@
+SELECT Gruppetime.gruppetimeID, Sal.plasser, COUNT(Bookinger.brukerID)
+FROM Gruppetime
+LEFT JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID
+JOIN Reservasjoner ON Gruppetime.gruppetimeID = Reservasjoner.gruppetimeID
+JOIN Sal ON Reservasjoner.salID = Sal.salID
+WHERE Gruppetime.gruppetimeID = ?
+GROUP BY Gruppetime.gruppetimeID, Sal.plasser

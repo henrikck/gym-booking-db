@@ -1,11 +1,14 @@
 import sqlite3
 import functions.booking_service as booking_service
-import book_gruppetime
-import translator
+import functions.book_gruppetime as book_gruppetime
+import functions.translator as translator
 import functions.besokshistorie as besokshistorie
-
-from svarteliste_bruker import svarteliste_bruker
-from vis_okter_uke import vis_okter_uke
+import functions.vis_gruppetimer as vis_gruppetimer
+import functions.svarteliste_bruker as svarteliste_bruker
+import functions.vis_okter_uke as vis_okter_uke
+import functions.vis_sentre as vis_sentre
+import functions.vis_reservasjoner as vis_reservasjoner
+import functions.vis_flest_gruppetimer as vis_flest_gruppetimer
 
 
 def setup_database():
@@ -46,60 +49,6 @@ def setup_database():
     con.commit()
     return con
 
-def vis_sentre(con):
-    cursor = con.cursor()
-
-    for row in cursor.execute("SELECT * FROM Senter"):
-        print(row)
-
-
-def vis_gruppetimer(con):
-
-    query = """
-    SELECT Gruppetime.gruppetimeID, Gruppetime.navn, Gruppetime.aktivitet,
-           Instruktor.fornavn, Instruktor.etternavn
-    FROM Gruppetime
-    JOIN Instruktor
-    ON Gruppetime.instruktorID = Instruktor.instruktorID
-    """
-
-    cursor = con.cursor()
-
-    for row in cursor.execute(query):
-        print(row)
-
-
-
-
-def sjekk_in(con, brukerID, gruppetimeID):
-    query = """
-        SELECT status
-        FROM Bookinger
-        WHERE brukerID = ? AND gruppetimeID = ?
-    """
-
-    action = """
-        UPDATE Bookinger
-        SET status = 'Insjekket'
-        WHERE brukerID = ? AND gruppetimeID = ?
-    """
-
-    booking = con.execute(query, (brukerID, gruppetimeID)).fetchone()
-
-    if booking is None:
-        return "Ingen booking funnet."
-    
-    status = booking[0]
-
-    if status == 'Registrert':
-        con.execute(action, (brukerID, gruppetimeID))
-        con.commit()
-        return f'{brukerID} er nå sjekket inn for gruppetime {gruppetimeID}'
-    elif status == 'Insjekket':
-        return f'{brukerID} er allerede sjekket inn for gruppetime {gruppetimeID}'
-    else:
-        return f'Booking for {brukerID} og gruppetime {gruppetimeID} har status {status}'
-
         
 def main():
 
@@ -124,13 +73,13 @@ def main():
         valg = input("Velg: ")
 
         if valg == "1":
-            vis_sentre(con)
+            vis_sentre.vis_sentre(con)
 
         elif valg == "2":
-            vis_gruppetimer(con)
+            vis_gruppetimer.vis_gruppetimer(con)
 
         elif valg == "3":
-            book_gruppetime.vis_reservasjoner(con)
+            vis_reservasjoner.vis_reservasjoner(con)
             epost = input("E-post: ")
             aktivitet = input("Type aktivitet: ")
             senter = input("Senter: ")
@@ -140,7 +89,7 @@ def main():
 
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
-            book_gruppetime.vis_flest_gruppetimer(con, month)
+            vis_flest_gruppetimer.vis_flest_gruppetimer(con, month)
         
         elif valg == "5":
             epost = input("E-post: ")
