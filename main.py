@@ -96,7 +96,7 @@ def main():
         elif valg == "4":
             start_dato = input("Startdato for uken (YYYY-MM-DD): ")
             uke = input("Ukenummer (01-53): ")
-            vis_okter_uke(start_dato, uke, con)
+            vis_okter_uke.vis_okter_uke(start_dato, uke, con)
 
         # Brukerhistorie 5: Viser besøkshistorie for en gitt bruker
         elif valg == "5":
