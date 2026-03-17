@@ -7,7 +7,7 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
     brukerID = translator.epost_to_brukerID(con, epost)
 
     if brukerID is None:
-        return f'Ingen bruker funnet med epost {epost}.'
+        return
 
     query = ""
     with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r") as f:
