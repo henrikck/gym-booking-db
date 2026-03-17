@@ -236,3 +236,21 @@ VALUES
     ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-5 days'), '10:00:00'),
     ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-10 days'), '12:00:00'),
     ((SELECT brukerID FROM Bruker WHERE epost = 'johnny@stud.ntnu.no'), date('now', '-15 days'), '14:00:00');
+
+
+
+INSERT INTO Besok (brukerID, dato, innsjekkingsTid, utsjekksTid, senterID) VALUES
+    (3, '2024-01-08', '08:00', '09:30', 1),
+    (2, '2024-01-08', '08:00', '09:15', 1),
+
+    (3, '2024-01-10', '08:00', '09:30', 1),
+    (2, '2024-01-10', '08:00', '09:00', 1),
+
+    (3, '2024-01-12', '08:00', '09:30', 1),
+    (2, '2024-01-12', '08:00', '09:30', 1),
+
+    (2, '2024-01-15', '10:00', '11:00', 1),
+    (4, '2024-01-15', '10:00', '11:30', 1),
+
+    (1, '2024-01-08', '14:00', '15:00', 1),
+    (1, '2024-01-10', '14:00', '15:00', 1);
