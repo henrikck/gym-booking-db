@@ -25,12 +25,34 @@ Sørg for at følgende filer ligger i prosjektmappen:
 
 1. Åpne terminalen og naviger til prosjektets rotmappe.  
 
+    ```bash
     cd /sti/til/prosjektmappe
+    ```
 
-2. Kjør hovedfilen:
+2. Opprett et virtuelt Python-miljø:
 
+    ```bash
+    python -m venv venv
+    ```
+
+3. Aktiver miljøet:
+
+    - **Mac/Linux:**
+    ```bash
+    source venv/bin/activate
+    ```
+
+    - **Windows:**
+    ```bash
+    venv\Scripts\activate
+    ````
+
+4. Kjør hovedfilen:
+
+    ```bash
     python main.py
-
+    ```
+    
 Når programmet kjører, kan du teste de spesifikke brukerhistoriene ved å velge tilsvarende nummer i menyen:
 
 # Prosjekt: Treningssenter-database
