@@ -73,12 +73,15 @@ def main():
 
         valg = input("Velg: ")
 
+        # Brukerhistorie 1: tester at senterne vi har lagt inn i databasen vises korrekt
         if valg == "1":
             vis_sentre.vis_sentre(con)
 
+        # Brukerhistorie 1: tester at gruppetimene vi har lagt inn i databasen vises korrekt
         elif valg == "2":
             vis_gruppetimer.vis_gruppetimer(con)
 
+        # Brukerhistorie 2: tester at en bruker kan booke en gruppetime 
         elif valg == "3":
             vis_reservasjoner.vis_reservasjoner(con)
             epost = input("E-post: ")
@@ -88,26 +91,29 @@ def main():
             start_tid = input("Starttid (HH:MM): ")
             print(booking_service.book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid))
 
+        # Brukerhistorie 7: Viser hvem som har booket flest gruppetimer i en gitt måned
         elif valg == "4":
             month = input("Skriv inn måned (MM): ")
             vis_flest_gruppetimer.vis_flest_gruppetimer(con, month)
         
+        # Brukerhistorie 5: Viser besøkshistorie for en gitt bruker
         elif valg == "5":
             epost = input("E-post: ")
             brukerID = translator.epost_to_brukerID(con, epost)
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
-            
+        
+        # Brukerhistorie 4: Viser alle økter for en gitt uke
         elif valg == "6":
-
             start_dato = input("Startdato for uken (YYYY-MM-DD): ")
             uke = input("Ukenummer (01-53): ")
             vis_okter_uke(start_dato, uke, con)
 
+        # Brukerhistorie 6: Svarteliste en bruker
         elif valg == "7":
             epost = input("E-post til bruker som skal svartelistes: ")
             svarteliste_bruker(epost, con)
 
-
+        # Brukerhistrorie 8: Viser hvem som trener sammen
         elif valg == "8":
             with open("queries/training_together.sql", "r") as f:
                 query = f.read()

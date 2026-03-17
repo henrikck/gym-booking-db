@@ -1,3 +1,4 @@
+# Brukerhistorie 1: 
 def vis_sentre(con):
     cursor = con.cursor()
 

@@ -1,4 +1,4 @@
-# USECASE 2
+# Brukerhistorie 2:
 def book_gruppetime(con, brukerID, gruppetimeID):
 
     cursor = con.cursor() 

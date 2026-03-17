@@ -1,3 +1,4 @@
+# Brukerhistorie 6: 
 import functions.translator as translator
 
 def svarteliste_bruker(epost, con):
