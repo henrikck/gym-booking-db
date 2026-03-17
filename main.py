@@ -6,16 +6,16 @@ import functions.besokshistorie as besokshistorie
 import functions.vis_gruppetimer as vis_gruppetimer
 import functions.svarteliste_bruker as svarteliste_bruker
 import functions.vis_okter_uke as vis_okter_uke
-import functions.vis_sentre as vis_sentre
 import functions.vis_reservasjoner as vis_reservasjoner
 import functions.vis_flest_gruppetimer as vis_flest_gruppetimer
+import functions.sjekk_in as sjekk_in
 
 
 def setup_database():
     con = sqlite3.connect("trening.db")
     cursor = con.cursor()
     
-    cursor.execute("PRAGMA foreign_keys = OFF")  # Slå av temporarily
+    cursor.execute("PRAGMA foreign_keys = OFF;")  # Slå av temporarily
 
     # Slett alle tabeller
     cursor.execute("DROP TABLE IF EXISTS Bookinger")
@@ -60,29 +60,25 @@ def main():
     while True:
 
         print("\n--- Treningssystem ---")
-        print("1 Se sentre")
-        print("2 Se gruppetimer")
-        print("3 Book gruppetime")
-        print("4 Vis flest gruppetimer i måned")
+        print("1 Se gruppetimer")
+        print("2 Book gruppetime")
+        print("3 Register oppmøte")
+        print("4 Vis økter i uke")
         print("5 Vis besøkshistorie")
-        print("6 Vis økter i uke")
-        print("7 Svarteliste bruker")
+        print("6 Svarteliste bruker")
+        print("7 Vis flest gruppetimer i måned")
         print("8 Vis hvem som har trent sammen")
         print("q Avslutt")
 
 
         valg = input("Velg: ")
 
-        # Brukerhistorie 1: tester at senterne vi har lagt inn i databasen vises korrekt
-        if valg == "1":
-            vis_sentre.vis_sentre(con)
-
         # Brukerhistorie 1: tester at gruppetimene vi har lagt inn i databasen vises korrekt
-        elif valg == "2":
+        if valg == "1":
             vis_gruppetimer.vis_gruppetimer(con)
 
         # Brukerhistorie 2: tester at en bruker kan booke en gruppetime 
-        elif valg == "3":
+        elif valg == "2":
             vis_reservasjoner.vis_reservasjoner(con)
             epost = input("E-post: ")
             aktivitet = input("Type aktivitet: ")
@@ -91,28 +87,35 @@ def main():
             start_tid = input("Starttid (HH:MM): ")
             print(booking_service.book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid))
 
-        # Brukerhistorie 7: Viser hvem som har booket flest gruppetimer i en gitt måned
+        # Brukerhistorie 3: Registrere oppmøte for en gruppetime
+        elif valg == "3":
+            brukerID = input("Bruker ID: ")
+            gruppetimeID = input("Gruppetime ID: ")
+            print(sjekk_in.sjekk_in(con, brukerID, gruppetimeID))
+
+        # Brukerhistorie 4: Viser alle økter for en gitt uke
         elif valg == "4":
-            month = input("Skriv inn måned (MM): ")
-            vis_flest_gruppetimer.vis_flest_gruppetimer(con, month)
-        
+            start_dato = input("Startdato for uken (YYYY-MM-DD): ")
+            uke = input("Ukenummer (01-53): ")
+            vis_okter_uke(start_dato, uke, con)
+
         # Brukerhistorie 5: Viser besøkshistorie for en gitt bruker
         elif valg == "5":
             epost = input("E-post: ")
             brukerID = translator.epost_to_brukerID(con, epost)
             print(besokshistorie.vis_besokshistorie(con, brukerID, input("Fra dato (YYYY-MM-DD): ")))
         
-        # Brukerhistorie 4: Viser alle økter for en gitt uke
-        elif valg == "6":
-            start_dato = input("Startdato for uken (YYYY-MM-DD): ")
-            uke = input("Ukenummer (01-53): ")
-            vis_okter_uke(start_dato, uke, con)
-
         # Brukerhistorie 6: Svarteliste en bruker
-        elif valg == "7":
+        elif valg == "6":
             epost = input("E-post til bruker som skal svartelistes: ")
             svarteliste_bruker(epost, con)
 
+        # Brukerhistorie 7: Viser hvem som har booket flest gruppetimer i en gitt måned
+        elif valg == "7":
+            month = input("Skriv inn måned (MM): ")
+            vis_flest_gruppetimer.vis_flest_gruppetimer(con, month)
+
+        
         # Brukerhistrorie 8: Viser hvem som trener sammen
         elif valg == "8":
             with open("queries/training_together.sql", "r") as f:
