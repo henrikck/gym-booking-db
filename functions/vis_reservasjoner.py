@@ -1,3 +1,4 @@
+# Brukerhistorie 2: 
 def vis_reservasjoner(con):
     
     query = """

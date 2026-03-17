@@ -1,3 +1,4 @@
+-- Brukerhistrorie 9:
 Select A.epost As student_1, B.epost As student_2, COUNT(*) As Antall_felles
 FROM Besok AS BA
 

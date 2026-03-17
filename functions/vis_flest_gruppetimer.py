@@ -1,3 +1,4 @@
+# Brukerhistorie 7:
 def vis_flest_gruppetimer(con, month):
 
     query = """

@@ -1,4 +1,4 @@
-# USECASE 1
+# Brukerhistorie 5:
 def vis_besokshistorie(con, brukerID, fra_dato):
     query = ""
 

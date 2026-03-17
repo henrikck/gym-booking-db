@@ -1,3 +1,4 @@
+-- Brukerhistorie 2:
 SELECT Gruppetime.gruppetimeID, Sal.plasser, COUNT(Bookinger.brukerID)
 FROM Gruppetime
 LEFT JOIN Bookinger ON Gruppetime.gruppetimeID = Bookinger.gruppetimeID

@@ -1,3 +1,4 @@
+-- Brukerhistorie 5:
 SELECT DISTINCT Gruppetime.navn, Gruppetime.aktivitet, Senter.navn, Reservasjoner.dato, Reservasjoner.start_tid
 FROM Bookinger 
 JOIN Gruppetime ON Bookinger.gruppetimeID = Gruppetime.gruppetimeID
