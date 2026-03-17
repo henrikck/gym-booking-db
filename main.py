@@ -67,7 +67,8 @@ def main():
         print("5 Vis besøkshistorie")
         print("6 Vis økter i uke")
         print("7 Svarteliste bruker")
-        print("8 Avslutt")
+        print("8 Vis hvem som har trent sammen")
+        print("q Avslutt")
 
 
         valg = input("Velg: ")
@@ -105,9 +106,25 @@ def main():
         elif valg == "7":
             epost = input("E-post til bruker som skal svartelistes: ")
             svarteliste_bruker(epost, con)
-        
-        elif valg == "8":
 
+
+        elif valg == "8":
+            with open("queries/training_together.sql", "r") as f:
+                query = f.read()
+            
+            results = con.execute(query).fetchall()
+            
+            if not results:
+                print("Ingen par funnet som har trent sammen.")
+            else:
+                print(f"\n{'Student 1':<35} {'Student 2':<35} {'Felles treninger'}")
+                print("-" * 80)
+                for row in results:
+                    print(f"{row[0]:<35} {row[1]:<35} {row[2]}")
+
+        
+        
+        elif valg == "q":
             print("Avslutter...")
             break
 
