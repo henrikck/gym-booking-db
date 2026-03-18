@@ -82,7 +82,7 @@ Lar en eksisterende bruker melde seg på en time.
     * **Dato:** `2026-03-16`
     * **Starttid:** `16:30`
 * **Eksempel output:**
-    > Booking fullført for Johnny Nordmann Ynge på Øya-Spinning 2 den 2026-03-16 kl. 16:30
+    > Booking gjennomført for johnny@stud.ntnu.no på gruppetime 2 (Øya Treningssenter).
 
 ---
 
