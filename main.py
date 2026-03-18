@@ -85,9 +85,12 @@ def main():
 
         # Brukerhistorie 3: Registrere oppmøte for en gruppetime
         elif valg == "3":
-            brukerID = input("Bruker ID: ")
-            gruppetimeID = input("Gruppetime ID: ")
-            print(sjekk_in.sjekk_in(con, brukerID, gruppetimeID))
+            epost = input("E-post: ")
+            aktivitet = input("Type aktivitet: ")
+            senter = input("Senter: ")
+            dato = input("Dato (YYYY-MM-DD): ")
+            start_tid = input("Starttid (HH:MM): ")
+            print(sjekk_in.sjekk_in(con, epost, aktivitet, senter, dato, start_tid))
 
         # Brukerhistorie 4: Viser alle økter for en gitt uke
         elif valg == "4":
