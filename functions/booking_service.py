@@ -1,6 +1,5 @@
 import functions.book_gruppetime as book_gruppetime
 import functions.translator as translator
-from datetime import datetime
 
 
 def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid):
