@@ -5,7 +5,7 @@ def book_gruppetime(con, brukerID, gruppetimeID):
 
     query = ""
 
-    with open("queries/get_gruppetime_by_id_and_group_by_sal_and_plasser.sql", "r") as f:
+    with open("queries/get_gruppetime_by_id_and_group_by_sal_and_plasser.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     result = cursor.execute(query, (gruppetimeID,)).fetchone()

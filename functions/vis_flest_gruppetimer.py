@@ -5,7 +5,7 @@ def vis_flest_gruppetimer(con, month):
 
     query = ""
 
-    with open("queries/vis_flest_gruppetimer.sql", "r") as f:
+    with open("queries/vis_flest_gruppetimer.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     result = cursor.execute(query, (month,))

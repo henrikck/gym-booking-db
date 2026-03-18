@@ -3,7 +3,7 @@ def vis_gruppetimer(con):
 
     query = ""
 
-    with open("queries/vis_gruppetimer_med_instruktor.sql", "r") as f:
+    with open("queries/vis_gruppetimer_med_instruktor.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     cursor = con.cursor()

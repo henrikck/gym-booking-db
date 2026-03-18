@@ -2,7 +2,7 @@
 def vis_besokshistorie(con, brukerID, fra_dato):
     query = ""
 
-    with open("queries/vis_besokshistorie.sql", "r") as f:
+    with open("queries/vis_besokshistorie.sql", "r", encoding="utf-8") as f:
         query = f.read()
     
     cursor = con.cursor()

@@ -9,12 +9,11 @@ def svarteliste_bruker(epost, con):
 
     if bruker_id is None:
         print("Fant ingen bruker med denne e-posten.")
-
-    return
+        return
 
     query = ""
 
-    with open("queries/sjekk_svarteliste.sql", "r") as f:
+    with open("queries/sjekk_svarteliste.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     allerede_svartelistet = cursor.execute(query, (bruker_id,)).fetchone()
@@ -23,7 +22,7 @@ def svarteliste_bruker(epost, con):
         print(f"\nBrukeren er allerede svartelistet til: {allerede_svartelistet[0]}")
         return
 
-    with open("queries/get_antall_prikker.sql", "r") as f:
+    with open("queries/get_antall_prikker.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     antall_prikker = cursor.execute(query, (bruker_id,)).fetchone()[0]

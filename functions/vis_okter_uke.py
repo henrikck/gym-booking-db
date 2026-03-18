@@ -3,7 +3,7 @@ def vis_okter_uke(start_dato, uke, con):
 
     query = ""
 
-    with open("queries/vis_okter_uke.sql", "r") as f:
+    with open("queries/vis_okter_uke.sql", "r", encoding="utf-8") as f:
         query = f.read()
 
     cursor = con.cursor()
