@@ -39,11 +39,11 @@ def setup_database():
     cursor.execute("PRAGMA foreign_keys = ON")
     
     # Lag tabellene på nytt
-    with open("create_tables.sql") as f:
+    with open("create_tables.sql", encoding="utf-8") as f:
         cursor.executescript(f.read())
     
     # Fyll med data
-    with open("insert_data.sql") as f:
+    with open("insert_data.sql", encoding="utf-8") as f:
         cursor.executescript(f.read())
     
     con.commit()
@@ -117,7 +117,7 @@ def main():
         
         # Brukerhistrorie 8: Viser hvem som trener sammen
         elif valg == "8":
-            with open("queries/training_together.sql", "r") as f:
+            with open("queries/training_together.sql", "r", encoding="utf-8") as f:
                 query = f.read()
             
             results = con.execute(query).fetchall()
