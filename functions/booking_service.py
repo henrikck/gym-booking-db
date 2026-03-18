@@ -19,8 +19,6 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
 
     result = cursor.fetchall()
 
-    print("DEBUG result: ", result)
-
     if len(result) == 0:
         return f'Ingen gruppetime funnet for {senter} den {dato} kl. {start_tid}.'
     
