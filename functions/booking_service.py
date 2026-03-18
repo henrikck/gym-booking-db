@@ -9,6 +9,8 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
 
     if brukerID is None:
         return
+    
+    ## Legg inn sjekk om en bruker er svartelistet
 
     query = ""
     with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r", encoding="utf-8") as f:

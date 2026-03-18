@@ -54,9 +54,6 @@ def main():
 
     con = setup_database()
 
-    # USECASES
-    book_gruppetime.book_gruppetime(con, "1", "7")
-
     while True:
 
         print("\n--- Treningssystem ---")
