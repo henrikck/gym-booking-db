@@ -29,7 +29,7 @@ Sørg for at følgende filer ligger i prosjektmappen:
     cd /sti/til/prosjektmappe
     ```
 
-2. Opprett et virtuelt Python-miljø:
+2. (Valgfritt, men anbefalt)Opprett et virtuelt Python-miljø:
 
     ```bash
     python -m venv venv
@@ -46,6 +46,8 @@ Sørg for at følgende filer ligger i prosjektmappen:
     ```bash
     venv\Scripts\activate
     ````
+
+    > Merk: Prosjektet bruker kun Python sitt standardbibliotek, så det er ikke nødvendig å installere noen pakker.
 
 4. Kjør hovedfilen:
 
