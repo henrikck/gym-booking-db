@@ -19,6 +19,11 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
     print("DEBUG start_tid:", repr(start_tid), type(start_tid))
     print("DEBUG aktivitet:", repr(aktivitet), type(aktivitet))
     print("DEBUG query:", query)
+
+    senter = senter.strip()
+    aktivitet = aktivitet.strip()
+    dato = dato.strip()
+    start_tid = start_tid.strip()
         
     cursor.execute(query, (senter, dato, start_tid, aktivitet))
 
