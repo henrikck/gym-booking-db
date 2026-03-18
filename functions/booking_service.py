@@ -2,12 +2,6 @@ import functions.book_gruppetime as book_gruppetime
 import functions.translator as translator
 from datetime import datetime
 
-def normaliser_tid(tid_str):
-    tid_str = tid_str.strip()
-    try:
-        return datetime.strptime(tid_str, "%H:%M").strftime("%H:%M:%S")
-    except ValueError:
-        return datetime.strptime(tid_str, "%H:%M:%S").strftime("%H:%M:%S")
 
 def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid):
     cursor = con.cursor()
@@ -18,24 +12,11 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
         return
 
     query = ""
-    with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r") as f:
+    with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r", encoding="utf-8") as f:
         query = f.read()
-
-    senter = senter.strip()
-    aktivitet = aktivitet.strip()
-    dato = dato.strip()
-    start_tid = normaliser_tid(start_tid)
-
-    ## Forsøk på å resolve en bug
-    print("DEBUG senter:", repr(senter), type(senter))
-    print("DEBUG dato:", repr(dato), type(dato))
-    print("DEBUG start_tid:", repr(start_tid), type(start_tid))
-    print("DEBUG aktivitet:", repr(aktivitet), type(aktivitet))
-    print("DEBUG query:", query)
 
         
     cursor.execute(query, (senter, dato, start_tid, aktivitet))
-
 
     result = cursor.fetchall()
 
