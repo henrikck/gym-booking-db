@@ -1,0 +1,130 @@
+--- Brukerhistorie 1: Se gruppetimer ---
+
+Input:
+Valg: 1
+
+Output:
+Gruppetimer med instruktør:
+
+## GruppetimeID   Navn                Aktivitet      Instruktør
+
+1              Spin 4x4            Spinning       Ola
+2              Spin 4x4            Spinning       Kari
+3              Spin45              Spinning       Erik
+4              Spin 8x3            Spinning       Marte
+5              Spin60              Spinning       Lars
+6              Spin 8x3            Spinning       Solveig
+7              Spin60              Spinning       Jørgen
+8              Spin 4x4            Spinning       Astrid
+9              Spin60              Spinning       Vidar
+10             Spin45              Spinning       Gro
+11             Spin 4x4            Spinning       Soren
+12             Spin45              Spinning       Ingebjørg
+13             Spin 8x3            Spinning       Håkon
+
+--- Brukerhistorie 2: Book gruppetime ---
+
+Input:
+Valg: 2
+E-post: johnny@stud.ntnu.no
+Type aktivitet: Spinning
+Senter: Øya Treningssenter
+Dato: 2026-03-16
+Starttid: 16:30
+
+Output:
+Flere gruppetimer funnet for denne tiden. Vennligst velg en av følgende:
+
+1. GruppetimeID: 2. Navn: Spin 4x4
+2. GruppetimeID: 3. Navn: Spin45
+   Valg: 1
+
+Bruker 1 har allerede booket gruppetime 2 med status 'Registrert'.
+
+--- Brukerhistorie 3: Registrere oppmøte ---
+
+Input:
+Valg: 3
+Bruker ID: 1
+Gruppetime ID: 2
+
+Output:
+1 er nå sjekket inn for gruppetime 2
+
+--- Brukerhistorie 4: Vis økter i uke ---
+
+Input:
+Valg: 4
+Startdato: 2026-03-16
+Ukenummer: 12
+
+# Output:
+
+# Ukeplan - Uke 12 (2026-03-16 til sluttdato)
+
+## Navn                      Dato         Tid      Senter
+
+Spin 4x4                  2026-03-16   07:00    Øya Treningssenter
+Spin 4x4                  2026-03-16   16:30    Øya Treningssenter
+Spin45                    2026-03-16   16:30    Øya Treningssenter
+Spin 8x3                  2026-03-16   17:40    Øya Treningssenter
+Spin60                    2026-03-16   19:00    Øya Treningssenter
+Spin 8x3                  2026-03-17   07:00    Øya Treningssenter
+Spin60                    2026-03-17   18:30    Øya Treningssenter
+Spin 4x4                  2026-03-17   19:45    Øya Treningssenter
+Spin60                    2026-03-18   16:15    Øya Treningssenter
+Spin45                    2026-03-18   16:30    Øya Treningssenter
+Spin 4x4                  2026-03-18   17:30    Øya Treningssenter
+Spin45                    2026-03-18   18:30    Øya Treningssenter
+Spin 8x3                  2026-03-18   19:30    Øya Treningssenter
+==================================================================
+
+Totalt 13 trening(er) denne uken.
+
+--- Brukerhistorie 5: Vis besøkshistorie ---
+
+Input:
+Valg: 5
+E-post: johnny@stud.ntnu.no
+Fra dato: 2026-03-01
+
+Output:
+Besøkshistorikk for bruker 1:
+
+1. Spin 4x4 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30
+2. Spin45 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30
+3. Spin 8x3 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 17:40
+4. Spin60 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 19:00
+
+--- Brukerhistorie 6: Svarteliste bruker ---
+
+Input:
+Valg: 6
+E-post: johnny@stud.ntnu.no
+
+Output:
+Antall prikker siste 30 dager: 3
+Bruker 'johnny@stud.ntnu.no' er nå svartelistet i 30 dager.
+
+--- Brukerhistorie 7: Flest gruppetimer i måned ---
+
+Input:
+Valg: 7
+Måned: 03
+
+Output:
+Bruker ID: 1, Navn: John Nordmann Ynge, Antall treninger: 4
+Bruker ID: 2, Navn: Roger Olsen, Antall treninger: 4
+Bruker ID: 3, Navn: Anna Larsen, Antall treninger: 4
+
+--- Brukerhistorie 8: Hvem trener sammen ---
+
+Input:
+Valg: 8
+
+Output:
+Student 1                           Student 2                           Felles treninger
+----------------------------------------------------------------------------------------
+
+RogerOlsen@gmail.com                anna.larsen@gmail.com               3
+RogerOlsen@gmail.com                bjorn.sorensen@gmail.com           1
