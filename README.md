@@ -91,10 +91,13 @@ Sjekker inn en bruker til en gruppetime de har booket.
 
 * **Valg:** `3`
 * **Input-eksempel:**
-    * **Bruker ID:** `1`
-    * **Gruppetime ID:** `2`
+    * **E-post:** `johnny@stud.ntnu.no`
+    * **Type aktivitet:** `Spinning`
+    * **Senter:** `Øya Treningssenter`
+    * **Dato:** `2026-03-16`
+    * **Starttid:** `16:30`
 * **Output:**
-    `Oppmøte registrert for bruker 1 på gruppetime 2`
+    `johnny@stud.ntnu.no er nå sjekket inn for gruppetime 2`
 
 ---
 
@@ -135,7 +138,8 @@ Demonstrerer funksjonalitet for å nekte brukere tilgang ved behov.
 * **Input-eksempel:**
     * **E-post:** `johnny@stud.ntnu.no`
 * **Output:**
-    `E-post til bruker som skal svartelistes: johnny@stud.ntnu.no`
+    * `Antall prikker siste 30 dager: 3`
+    * `Bruker 'johnny@stud.ntnu.no' er nå svartelistet i 30 dager.`
 
 ---
 

@@ -196,7 +196,6 @@ INSERT INTO Reservasjoner (dato, start_tid, slutt_tid, salID, idrettslagID, grup
 VALUES
     ('2026-03-16', '07:00', '07:45', 1, NULL, 1),
     ('2026-03-16', '16:30', '17:15', 2, NULL, 2), 
-    ('2026-03-16', '16:30', '17:15', 1, NULL, 3),
     ('2026-03-16', '17:40', '18:35', 1, NULL, 4),
     ('2026-03-16', '19:00', '20:00', 1, NULL, 5),
     ('2026-03-17', '07:00', '07:55', 1, NULL, 6),
@@ -210,7 +209,6 @@ VALUES
 
 INSERT INTO Bookinger (brukerID, gruppetimeID, status)
 VALUES 
-    (1, 2, 'Registrert'),
     (2, 2, 'Registrert'),
     (3, 2, 'Registrert'),
     (4, 2, 'Registrert'),

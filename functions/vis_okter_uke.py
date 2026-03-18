@@ -17,11 +17,11 @@ def vis_okter_uke(start_dato, uke, con):
     print(f"\n{'='*66}")
     print(f"  Ukeplan - Uke {uke} ({start_dato} til sluttdato)")
     print(f"{'='*66}")
-    print(f"{'Navn':<25} {'Dato':<12} {'Tid':<8} {'Senter'}")
+    print(f"{'Navn':<25} {'Dato':<12} {'Tid':<8} {'Sal'}")
     print(f"{'-'*66}")
 
-    for navn, dato, tid, senter in resultater:
-        print(f"{navn:<25} {dato:<12} {tid:<8} {senter}")
+    for navn, dato, tid, sal in resultater:
+        print(f"{navn:<25} {dato:<12} {tid:<8} {sal}")
 
     print(f"{'='*66}")
     print(f"Totalt {len(resultater)} trening(er) denne uken.\n")

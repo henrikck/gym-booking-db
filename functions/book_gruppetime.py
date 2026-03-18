@@ -10,8 +10,7 @@ def book_gruppetime(con, brukerID, gruppetimeID):
 
     result = cursor.execute(query, (gruppetimeID,)).fetchone()
     if not result: 
-        print("Trening finnes ikke")
-        return
+        return False, 'Trening finnes ikke'
     gruppetimeID, plasser, aktive_bookinger = result
 
     action = """
@@ -30,31 +29,27 @@ def book_gruppetime(con, brukerID, gruppetimeID):
     if finnes:
         status = finnes[0]
         if status in ('Registrert', 'Innsjekket'):
-            print(f"Bruker {brukerID} har allerede booket gruppetime {gruppetimeID} med status '{status}'.")
-            return
+            return False, f"Bruker {brukerID} har allerede booket gruppetime {gruppetimeID} med status '{status}'."
         elif status == 'Avmeldt':
             if plasser <= aktive_bookinger:
-                print("Det er ikke ledige plasser på gruppetimen.")
-                return
+                return False, 'Det er ikke ledige plasser på gruppetimen.'
             oppdatering = """
                 UPDATE Bookinger
                 SET status = 'Registrert'
                 WHERE brukerID = ? AND gruppetimeID = ?
                 """
             cursor.execute(oppdatering, (brukerID, gruppetimeID))
-            print(f"Bruker {brukerID} har re-booket gruppetime {gruppetimeID}.")
             con.commit()
-            return 
+            return True, f"Bruker {brukerID} har re-booket gruppetime {gruppetimeID}."
 
     if plasser <= aktive_bookinger:
-        print("Det er ikke ledige plasser på gruppetimen.")
-        return
+        return False, 'Det er ikke ledige plasser på gruppetimen.'
     else:
         try:
             cursor.execute(action, (brukerID, gruppetimeID))
-            print(f'Bruker {brukerID} har booket gruppetime {gruppetimeID}.')
             con.commit()
+            return True, f"Booking gjennomført"
         except Exception as e:
-            print(f"Kunne ikke booke gruppetime: {e}")
+            return False, "Det oppsto en feil under booking av gruppetime."
 
-    return
+    
