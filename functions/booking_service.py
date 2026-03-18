@@ -1,4 +1,3 @@
-from pathlib import Path
 import functions.book_gruppetime as book_gruppetime
 import functions.translator as translator
 
@@ -10,10 +9,16 @@ def book_gruppetime_fra_detaljer(con, epost, aktivitet, senter, dato, start_tid)
     if brukerID is None:
         return
 
-    query_path = Path(__file__).resolve().parent.parent / "queries" / "find_gruppetime_by_senter_dato_tid_aktivitet.sql"
     query = ""
-    with open(query_path, "r") as f:
+    with open("queries/find_gruppetime_by_senter_dato_tid_aktivitet.sql", "r") as f:
         query = f.read()
+
+    ## Forsøk på å resolve en bug
+    print("DEBUG senter:", repr(senter), type(senter))
+    print("DEBUG dato:", repr(dato), type(dato))
+    print("DEBUG start_tid:", repr(start_tid), type(start_tid))
+    print("DEBUG aktivitet:", repr(aktivitet), type(aktivitet))
+    print("DEBUG query:", query)
         
     cursor.execute(query, (senter, dato, start_tid, aktivitet))
 
