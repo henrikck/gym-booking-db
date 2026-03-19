@@ -10,6 +10,8 @@ HAVING COUNT(Bookinger.brukerID) = (
     FROM (
         SELECT COUNT(Bookinger.brukerID) as antall
         FROM Bookinger
+        JOIN Reservasjoner ON Bookinger.gruppetimeID = Reservasjoner.gruppetimeID
+        WHERE strftime('%m', Reservasjoner.dato) = ?
         GROUP BY Bookinger.brukerID
     )
 )
