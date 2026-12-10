@@ -1,165 +1,107 @@
-# Database-prosjekt
+# Gym Booking Database
 
-Dette prosjektet er et system for håndtering av treningssentre, brukere, bookinger og besøkshistorie. Systemet bruker **Python** og **SQLite** for å administrere data om alt fra gruppetimer og instruktører til utstyr som sykler og tredemøller.
+A relational database and command-line app for running a chain of gyms: group classes, bookings, check-ins, visit history and a strike/blacklist system for no-shows.
 
----
+Built in **Python** and **SQLite** with no external dependencies. The schema is normalized into 17 tables, with integrity enforced by the database itself: foreign keys, `CHECK` constraints and composite keys. Every user story is backed by a hand-written SQL query.
 
-## Forutsetninger
+> Group project in **TDT4145 Data Modelling, Databases and Database Management Systems** at NTNU, spring 2026.
 
-Før du starter, må du ha følgende installert:
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![No dependencies](https://img.shields.io/badge/dependencies-none-success)
 
-- Python 3.x
-- SQLite3
+## Features
 
-Sørg for at følgende filer ligger i prosjektmappen:
+| # | User story | What it does |
+|---|---|---|
+| 1 | Browse classes | Lists every group class with activity and instructor |
+| 2 | Book a class | Books a user onto a class by e-mail, activity, gym, date and time. Rejects full classes and blacklisted users |
+| 3 | Check in | Marks a booking as attended |
+| 4 | Weekly schedule | Shows all sessions in a given week, sorted by time and room |
+| 5 | Visit history | A user's attended classes since a given date |
+| 6 | Blacklisting | A user with 3 strikes in the last 30 days is blocked from booking for 30 days |
+| 7 | Most active | Ranks users by classes attended in a month |
+| 8 | Training partners | Finds pairs of users who often train together (self-join) |
 
-- `main.py` (hovedprogrammet)  
-- `create_tables.sql` (skjema-definisjoner)  
-- `insert_data.sql` (testdata)  
-- Mappen `functions/` med alle nødvendige Python-moduler  
-- Mappen `queries/` med SQL-spørringer  
+## Quick start
 
----
+```bash
+git clone https://github.com/henrikck/gym-booking-db.git
+cd gym-booking-db
+python main.py
+```
 
-## Slik kjører du prosjektet
+The database (`trening.db`) is rebuilt from `create_tables.sql` and `insert_data.sql` on every start, so each run begins from the same test data. Pick a menu number to run a user story. Sample input and output for every story is in [`output.txt`](output.txt).
 
-1. Åpne terminalen og naviger til prosjektets rotmappe.  
+> The CLI and the domain names are in Norwegian: *gruppetime* = group class, *sal* = room, *senter* = gym, *prikk* = strike, *svarteliste* = blacklist.
 
-    ```bash
-    cd /sti/til/prosjektmappe
-    ```
+## Data model
 
-2. (Valgfritt, men anbefalt)Opprett et virtuelt Python-miljø:
+```mermaid
+erDiagram
+    Senter ||--o{ Sal : has
+    Senter ||--o{ Garderobe : has
+    Senter ||--o{ Aapningstid : "open during"
+    Senter ||--o{ Bemanningstid : "staffed during"
+    TimeSlot ||--o{ Aapningstid : ""
+    TimeSlot ||--o{ Bemanningstid : ""
+    Sal ||--o{ Sykkel : contains
+    Sal ||--o{ Tredemolle : contains
+    Sal ||--o{ Reservasjoner : "booked by"
+    Gruppetime ||--o{ Reservasjoner : "scheduled as"
+    Idrettslag ||--o{ Reservasjoner : "or reserved by"
+    Instruktor ||--o{ Gruppetime : leads
+    Gruppetime ||--o{ Bookinger : ""
+    Bruker ||--o{ Bookinger : makes
+    Bruker ||--o{ Besok : visits
+    Bruker ||--o{ Prikk : receives
+    Bruker ||--o{ Svarteliste : "blocked in"
 
-    ```bash
-    python -m venv venv
-    ```
+    Bruker {
+        int brukerID PK
+        string navn
+        string epost UK
+        bool medlemskap
+    }
+    Gruppetime {
+        int gruppetimeID PK
+        string navn
+        string aktivitet
+        int instruktorID FK
+    }
+    Reservasjoner {
+        int reservasjonID PK
+        date dato
+        time start_tid
+        time slutt_tid
+        int salID FK
+        int gruppetimeID FK
+        int idrettslagID FK
+    }
+    Bookinger {
+        int gruppetimeID PK
+        int brukerID PK
+        string status
+    }
+```
 
-3. Aktiver miljøet:
+Some of the rules the schema enforces:
 
-    - **Mac/Linux:**
-    ```bash
-    source venv/bin/activate
-    ```
+- A room reservation belongs to **either** a group class **or** a sports club, never both (`CHECK` on `Reservasjoner`).
+- Booking status is limited to `Registrert`, `Innsjekket` or `Avmeldt`.
+- Time slots must end after they start, and a user can't get two strikes at the same moment (`UNIQUE (brukerID, dato, tid)`).
+- Deleting a gym cascades to its changing rooms and opening hours.
 
-    - **Windows:**
-    ```bash
-    venv\Scripts\activate
-    ````
+## Project structure
 
-    > Merk: Prosjektet bruker kun Python sitt standardbibliotek, så det er ikke nødvendig å installere noen pakker.
+```
+├── main.py              # CLI menu and database setup
+├── create_tables.sql    # Schema: 17 tables with constraints
+├── insert_data.sql      # Test data: gyms, rooms, instructors, users, bookings
+├── functions/           # One module per user story
+└── queries/             # The SQL behind each user story
+```
 
-4. Kjør hovedfilen:
+## Team
 
-    ```bash
-    python main.py
-    ```
-    
-Når programmet kjører, kan du teste de spesifikke brukerhistoriene ved å velge tilsvarende nummer i menyen:
-
-### 1. Se gruppetimer (Brukerhistorie 1)
-Viser alle gruppetimene som er lagt inn i databasen.
-
-* **Valg:** `1`
-* **Eksempel på output:**
-    ```text
-    GruppetimeID Navn      Aktivitet   Instruktør
-    1           Spin 4x4  Spinning    Ola Nordmann
-    2           Spin 4x4  Spinning    Kari Johansen
-    ...
-    ```
-
----
-
-### 2. Book en gruppetime (Brukerhistorie 2)
-Lar en eksisterende bruker melde seg på en time.
-
-* **Valg:** `2`
-* **Input-eksempel:**
-    * **E-post:** `johnny@stud.ntnu.no`
-    * **Type aktivitet:** `Spinning`
-    * **Senter:** `Øya Treningssenter`
-    * **Dato:** `2026-03-16`
-    * **Starttid:** `16:30`
-* **Eksempel output:**
-    > Booking gjennomført for johnny@stud.ntnu.no på gruppetime 2 (Øya Treningssenter).
-
----
-
-### 3. Registrer oppmøte (Brukerhistorie 3)
-Sjekker inn en bruker til en gruppetime de har booket.
-
-* **Valg:** `3`
-* **Input-eksempel:**
-    * **E-post:** `johnny@stud.ntnu.no`
-    * **Type aktivitet:** `Spinning`
-    * **Senter:** `Øya Treningssenter`
-    * **Dato:** `2026-03-16`
-    * **Starttid:** `16:30`
-* **Output:**
-    `johnny@stud.ntnu.no er nå sjekket inn for gruppetime 2`
-
----
-
-### 4. Vis økter i en uke (Brukerhistorie 4)
-Viser alle tilgjengelige økter for en spesifisert uke.
-
-* **Valg:** `4`
-* **Input-eksempel:**
-    * **Startdato:** `2026-03-16`
-    * **Ukenummer:** `12`
-* **Output-eksempel:**
-    ```text
-    Dato       Start   Slutt   Sal
-    2026-03-16 07:00   07:45   Øya-Spinning 1
-    2026-03-16 16:30   17:15   Øya-Spinning 2
-    ...
-    ```
-
----
-
-### 5. Besøkshistorie (Brukerhistorie 5)
-Henter ut logg over når en spesifikk bruker har vært på senteret.
-
-* **Valg:** `5`
-* **Input-eksempel:**
-    * **E-post:** `johnny@stud.ntnu.no`
-    * **Fra dato:** `2026-03-01`
-* **Output-eksempel:**
-    * `Spin 4x4 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30`
-    * `Spin45 (Spinning) på Øya Treningssenter den 2026-03-16 kl. 16:30`
-
----
-
-### 6. Svarteliste bruker (Brukerhistorie 6)
-Demonstrerer funksjonalitet for å nekte brukere tilgang ved behov.
-
-* **Valg:** `6`
-* **Input-eksempel:**
-    * **E-post:** `johnny@stud.ntnu.no`
-* **Output:**
-    * `Antall prikker siste 30 dager: 3`
-    * `Bruker 'johnny@stud.ntnu.no' er nå svartelistet i 30 dager.`
-
----
-
-### 7. Flest gruppetimer (Brukerhistorie 7)
-Statistikk som viser hvem som har vært mest aktiv i en valgt måned.
-
-* **Valg:** `7`
-* **Input-eksempel:**
-    * **Måned:** `03`
-* **Output-eksempel:**
-    Bruker ID: 1, Navn: John Nordmann Ynge, Antall treninger: 5
-
----
-
-### 8. Treningspartnere (Brukerhistorie 8)
-Finn brukere som ofte trener samtidig på samme senter.
-
-* **Valg:** `8`
-* **Output-eksempel:**
-    | Student 1 | Student 2 | Felles treninger |
-    | :--- | :--- | :--- |
-    | Johnny Nordmann Ynge | Roger Olsen | 3 |
-    | Anna Larsen | Camilla Johansen | 2 |
+Built by [Henrik Christoffer Kran](https://github.com/henrikck), Sigurd Wikdahl Schønfelder and Konrad Borgaard Henry.
