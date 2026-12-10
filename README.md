@@ -2,9 +2,9 @@
 
 A relational database and command-line app for running a chain of gyms: group classes, bookings, check-ins, visit history and a strike/blacklist system for no-shows.
 
-Built in **Python** and **SQLite** with no external dependencies. The schema is normalized into 17 tables, with integrity enforced by the database itself: foreign keys, `CHECK` constraints and composite keys. Every user story is backed by a hand-written SQL query.
+Built in Python and SQLite with no external dependencies. The schema is normalized into 17 tables, with integrity enforced by the database itself: foreign keys, `CHECK` constraints and composite keys. Every user story is backed by a hand-written SQL query.
 
-> Group project in **TDT4145 Data Modelling, Databases and Database Management Systems** at NTNU, spring 2026.
+> Group project in TDT4145 Data Modelling, Databases and Database Management Systems at NTNU, spring 2026.
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
@@ -87,7 +87,7 @@ erDiagram
 
 Some of the rules the schema enforces:
 
-- A room reservation belongs to **either** a group class **or** a sports club, never both (`CHECK` on `Reservasjoner`).
+- A room reservation belongs to either a group class or a sports club, never both (`CHECK` on `Reservasjoner`).
 - Booking status is limited to `Registrert`, `Innsjekket` or `Avmeldt`.
 - Time slots must end after they start, and a user can't get two strikes at the same moment (`UNIQUE (brukerID, dato, tid)`).
 - Deleting a gym cascades to its changing rooms and opening hours.
